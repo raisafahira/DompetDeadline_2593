@@ -36,4 +36,11 @@ class KategoriServiceTest {
                 () -> service.tambah(kategori)
         );
     }
+    @Test
+void kategoriKosongTidakBolehDiubah() {
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> service.ubah(null)
+    );
+}
 }

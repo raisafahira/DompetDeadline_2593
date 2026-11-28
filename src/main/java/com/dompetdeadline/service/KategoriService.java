@@ -19,12 +19,14 @@ public class KategoriService {
     }
 
     public void ubah(Kategori kategori) throws SQLException {
-        if (kategori.getId() <= 0) {
-            throw new IllegalArgumentException("ID kategori tidak valid.");
-        }
-        validasi(kategori);
-        repository.update(kategori);
+    validasi(kategori);
+
+    if (kategori.getId() <= 0) {
+        throw new IllegalArgumentException("ID kategori tidak valid.");
     }
+
+    repository.update(kategori);
+}
 
     public void hapus(int id) throws SQLException {
         if (id <= 0) {
