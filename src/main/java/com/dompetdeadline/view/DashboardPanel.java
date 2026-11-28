@@ -131,32 +131,57 @@ public class DashboardPanel extends JPanel {
         header.setReorderingAllowed(false);
 
         DefaultTableCellRenderer renderer =
-                new DefaultTableCellRenderer() {
-                    @Override
-                    public Component getTableCellRendererComponent(
-                            JTable table, Object value,
-                            boolean isSelected, boolean hasFocus,
-                            int row, int column
-                    ) {
-                        Component komponen =
-                                super.getTableCellRendererComponent(
-                                        table, value, isSelected,
-                                        hasFocus, row, column
-                                );
+        new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable table, Object value,
+                    boolean isSelected, boolean hasFocus,
+                    int row, int column
+            ) {
+                Component komponen =
+                        super.getTableCellRendererComponent(
+                                table, value, isSelected,
+                                hasFocus, row, column
+                        );
 
-                        if (!isSelected) {
+                if (!isSelected) {
+                    komponen.setBackground(
+                            row % 2 == 0
+                                    ? Color.WHITE
+                                    : new Color(250, 247, 253)
+                    );
+                    komponen.setForeground(TEKS);
+
+                    if (column == 5) {
+                        if ("Terlambat".equals(value)) {
                             komponen.setBackground(
-                                    row % 2 == 0
-                                            ? Color.WHITE
-                                            : new Color(250, 247, 253)
+                                    new Color(249, 225, 235)
                             );
-                            komponen.setForeground(TEKS);
+                            komponen.setForeground(
+                                    new Color(160, 65, 90)
+                            );
+                        } else if ("Hari ini".equals(value)) {
+                            komponen.setBackground(
+                                    new Color(249, 239, 218)
+                            );
+                            komponen.setForeground(
+                                    new Color(130, 99, 51)
+                            );
+                        } else if ("Mendatang".equals(value)) {
+                            komponen.setBackground(
+                                    new Color(223, 241, 230)
+                            );
+                            komponen.setForeground(
+                                    new Color(53, 107, 80)
+                            );
                         }
-
-                        setBorder(new EmptyBorder(5, 8, 5, 8));
-                        return komponen;
                     }
-                };
+                }
+
+                setBorder(new EmptyBorder(5, 8, 5, 8));
+                return komponen;
+            }
+        };
 
         tabel.setDefaultRenderer(Object.class, renderer);
 
