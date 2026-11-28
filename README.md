@@ -119,7 +119,7 @@ Pengujian dilakukan menggunakan JUnit 5 untuk memeriksa validasi pada:
 - TugasService
 - TransaksiService
 
-Total terdapat **13 unit test** yang berhasil dijalankan tanpa kegagalan.
+Total terdapat **14 unit test** yang berhasil dijalankan tanpa kegagalan.
 
 ## Screenshot Aplikasi
 
