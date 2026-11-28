@@ -10,7 +10,7 @@ Aplikasi ini juga memungkinkan transaksi pengeluaran dihubungkan dengan tugas te
 
 Dompet Deadline menggunakan desain pastel modern dengan sidebar di sebelah kiri untuk memudahkan navigasi antarhalaman. Dashboard dilengkapi kartu ringkasan keuangan agar informasi penting mudah dilihat.
 
-## Identitas Pengembang
+## Identitas Mahasiswa
 
 - **Nama:** Raisa Fahira
 - **NPM:** 250810701100093
