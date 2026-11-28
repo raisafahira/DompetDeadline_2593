@@ -19,12 +19,14 @@ public class TugasService {
     }
 
     public void ubah(Tugas tugas) throws SQLException {
-        if (tugas.getId() <= 0) {
-            throw new IllegalArgumentException("ID tugas tidak valid.");
-        }
-        validasi(tugas);
-        repository.update(tugas);
+    validasi(tugas);
+
+    if (tugas.getId() <= 0) {
+        throw new IllegalArgumentException("ID tugas tidak valid.");
     }
+
+    repository.update(tugas);
+}
 
     public void hapus(int id) throws SQLException {
         if (id <= 0) {
@@ -46,6 +48,9 @@ public class TugasService {
             tugas.getMataKuliah().isBlank()) {
             throw new IllegalArgumentException("Mata kuliah wajib diisi.");
         }
+
+        tugas.setJudul(tugas.getJudul().trim());
+        tugas.setMataKuliah(tugas.getMataKuliah().trim());
 
         if (tugas.getTenggat() == null) {
             throw new IllegalArgumentException("Tanggal deadline wajib diisi.");
