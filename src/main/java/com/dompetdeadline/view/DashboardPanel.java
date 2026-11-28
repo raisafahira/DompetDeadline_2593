@@ -130,6 +130,14 @@ public class DashboardPanel extends JPanel {
         header.setPreferredSize(new Dimension(0, 38));
         header.setReorderingAllowed(false);
 
+int[] lebarKolom = {120, 95, 85, 70, 90, 85};
+
+for (int i = 0; i < lebarKolom.length; i++) {
+    tabel.getColumnModel()
+            .getColumn(i)
+            .setPreferredWidth(lebarKolom[i]);
+}
+
         DefaultTableCellRenderer renderer =
         new DefaultTableCellRenderer() {
             @Override
