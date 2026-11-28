@@ -51,13 +51,13 @@ Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 ### 1. Clone Repository
 
 ```bash
-git clone URL_REPOSITORY
+git clone https://github.com/raisafahira/DompetDeadline_2593.git
 ```
 
 ### 2. Masuk ke Folder Proyek
 
 ```bash
-cd DompetDeadline
+cd DompetDeadline_2593
 ```
 
 ### 3. Build Aplikasi
