@@ -1,4 +1,3 @@
-
 package com.dompetdeadline.view;
 
 import com.dompetdeadline.model.Kategori;
@@ -19,6 +18,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.time.LocalDate;
 
 public class DashboardPanel extends JPanel {
 
@@ -40,9 +40,8 @@ public class DashboardPanel extends JPanel {
             new GrafikPengeluaranPanel();
 
     private final DefaultTableModel model = new DefaultTableModel(
-            new String[]{"Nama Tugas", "Mata Kuliah", "Deadline",
-                    "Prioritas", "Biaya"}, 0
-    ) {
+    new String[]{"Nama Tugas", "Mata Kuliah", "Deadline", "Prioritas", "Biaya", "Status"}, 0
+) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -331,27 +330,35 @@ public class DashboardPanel extends JPanel {
 
             int jumlahDitampilkan = Math.min(3, tugasAktif.size());
 
-            for (int i = 0; i < jumlahDitampilkan; i++) {
-                Tugas tugas = tugasAktif.get(i);
+           for (int i = 0; i < jumlahDitampilkan; i++) {
+    Tugas tugas = tugasAktif.get(i);
 
-                model.addRow(new Object[]{
-                        tugas.getJudul(),
-                        tugas.getMataKuliah(),
-                        tugas.getTenggat(),
-                        tugas.getPrioritas(),
-                        formatRupiah(
-                                biayaPerTugas.getOrDefault(
-                                        tugas.getId(), 0L
-                                )
-                        )
-                });
-            }
+    LocalDate hariIni = LocalDate.now();
+    LocalDate tenggat = tugas.getTenggat();
+
+    String status;
+
+    if (tenggat.isBefore(hariIni)) {
+        status = "Terlambat";
+    } else if (tenggat.isEqual(hariIni)) {
+        status = "Hari ini";
+    } else {
+        status = "Mendatang";
+    }
+
+    model.addRow(new Object[]{
+        tugas.getJudul(),
+        tugas.getMataKuliah(),
+        tugas.getTenggat(),
+        tugas.getPrioritas(),
+        formatRupiah(biayaPerTugas.getOrDefault(tugas.getId(), 0L)),
+        status
+    });
+}
 
             if (jumlahDitampilkan == 0) {
-                model.addRow(new Object[]{
-                        "Belum ada tugas aktif", "-", "-", "-", "-"
-                });
-            }
+    model.addRow(new Object[]{"Belum ada tugas aktif", "-", "-", "-", "-", "-"});
+}
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
