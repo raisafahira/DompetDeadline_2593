@@ -19,12 +19,14 @@ public class TransaksiService {
     }
 
     public void ubah(Transaksi transaksi) throws SQLException {
-        if (transaksi.getId() <= 0) {
-            throw new IllegalArgumentException("ID transaksi tidak valid.");
-        }
-        validasi(transaksi);
-        repository.update(transaksi);
+    validasi(transaksi);
+
+    if (transaksi.getId() <= 0) {
+        throw new IllegalArgumentException("ID transaksi tidak valid.");
     }
+
+    repository.update(transaksi);
+}
 
     public void hapus(int id) throws SQLException {
         if (id <= 0) {
@@ -55,7 +57,9 @@ public class TransaksiService {
         }
 
         if (transaksi.getCatatan() == null) {
-            transaksi.setCatatan("");
-        }
+         transaksi.setCatatan("");
+        } else {
+           transaksi.setCatatan(transaksi.getCatatan().trim());
+}
     }
 }
