@@ -89,26 +89,60 @@ Database tidak disimpan di dalam folder source code proyek.
 ## Struktur Proyek
 
 ```text
+
 DompetDeadline/
-|-- pom.xml
-|-- README.md
-|-- LICENSE
-|-- .gitignore
-|-- img/
-|-- src/
-    |-- main/
-    |   |-- java/com/dompetdeadline/
-    |   |   |-- Main.java
-    |   |   |-- model/
-    |   |   |-- repository/
-    |   |   |-- service/
-    |   |   |-- view/
-    |   |-- resources/
-    |-- test/
-        |-- java/com/dompetdeadline/service/
-            |-- KategoriServiceTest.java
-            |-- TugasServiceTest.java
-            |-- TransaksiServiceTest.java
+│
+├── img/
+│   ├── dashboard.png
+│   ├── transaksi.png
+│   ├── tugas.png
+│   └── kategori.png
+│
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/
+│   │           └── dompetdeadline/
+│   │               ├── Main.java
+│   │               │
+│   │               ├── model/
+│   │               │   ├── Kategori.java
+│   │               │   ├── Transaksi.java
+│   │               │   └── Tugas.java
+│   │               │
+│   │               ├── repository/
+│   │               │   ├── Database.java
+│   │               │   ├── KategoriRepository.java
+│   │               │   ├── TransaksiRepository.java
+│   │               │   └── TugasRepository.java
+│   │               │
+│   │               ├── service/
+│   │               │   ├── EksporCsvService.java
+│   │               │   ├── KategoriService.java
+│   │               │   ├── PengingatDeadline.java
+│   │               │   ├── TransaksiService.java
+│   │               │   └── TugasService.java
+│   │               │
+│   │               └── view/
+│   │                   ├── DashboardPanel.java
+│   │                   ├── GrafikPengeluaranPanel.java
+│   │                   ├── KategoriPanel.java
+│   │                   ├── TransaksiPanel.java
+│   │                   └── TugasPanel.java
+│   │
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── dompetdeadline/
+│                   └── service/
+│                       ├── KategoriServiceTest.java
+│                       ├── TransaksiServiceTest.java
+│                       └── TugasServiceTest.java
+│
+├── .gitignore
+├── LICENSE
+├── pom.xml
+└── README.md
 ```
 
 ## Pengujian
